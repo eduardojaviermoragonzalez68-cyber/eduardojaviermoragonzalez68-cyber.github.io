@@ -1,912 +1,201 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMK - Estamos Mejorando Kanasín | Participación Ciudadana</title>
-    <style>
-        :root {
-            --verde-nav: #0f5c2e;
-            --verde-hover: #187a3f;
-            --verde-borde: #269c54;
-            --azul-fondo: #0d3b66;
-            --azul-claro: #1d5b96;
-            --blanco: #ffffff;
-            --texto-oscuro: #1a1a1a;
-            --dorado: #f4b41a;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--azul-fondo);
-            color: var(--blanco);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ================= PANTALLA DE INICIO (KUKULCÁN) ================= */
-        #pantalla-kukulcan {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(rgba(13, 59, 102, 0.72), rgba(15, 92, 46, 0.85)),
-                        url('https://wikimedia.org') center/cover no-repeat;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            z-index: 9999;
-            padding: 20px;
-            cursor: pointer;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-
-        #pantalla-kukulcan.oculto {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .tarjeta-bienvenida {
-            background: rgba(0, 0, 0, 0.55);
-            border: 3px solid var(--dorado);
-            border-radius: 16px;
-            padding: 35px 25px;
-            max-width: 720px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
-            transition: transform 0.3s ease;
-        }
-
-        #pantalla-kukulcan:hover .tarjeta-bienvenida {
-            transform: scale(1.02);
-        }
-
-        .tarjeta-bienvenida img {
-            width: 100%;
-            max-height: 300px;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 2px solid var(--blanco);
-            margin-bottom: 20px;
-        }
-
-        .tarjeta-bienvenida h1 {
-            font-size: 2rem;
-            color: var(--dorado);
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .tarjeta-bienvenida p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
-        .btn-entrar {
-            display: inline-block;
-            background-color: var(--verde-nav);
-            color: var(--blanco);
-            padding: 14px 32px;
-            font-size: 1.15rem;
-            font-weight: bold;
-            border: 2px solid var(--dorado);
-            border-radius: 50px;
-            cursor: pointer;
-            text-transform: uppercase;
-        }
-
-        /* ================= CINTILLO SUPERIOR E IDENTIDAD ================= */
-        .cintillo-informativo {
-            background-color: #083d1d;
-            color: #e8f5e9;
-            text-align: center;
-            padding: 8px 15px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--verde-borde);
-        }
-
-        .banner-titulo {
-            background-color: var(--verde-nav);
-            padding: 15px 25px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--dorado);
-        }
-
-        .banner-titulo h1 {
-            font-size: 1.75rem;
-            letter-spacing: 0.5px;
-        }
-
-        .banner-titulo span {
-            font-size: 0.95rem;
-            color: #d4edda;
-        }
-
-        /* ================= BARRA DE NAVEGACIÓN SUPERIOR (5 APARTADOS) ================= */
-        .nav-superior {
-            background-color: var(--verde-nav);
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            border-bottom: 3px solid #073318;
-        }
-
-        .nav-superior button {
-            background-color: var(--verde-nav);
-            color: var(--blanco);
-            border: none;
-            border-right: 1px solid var(--verde-borde);
-            padding: 14px 10px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.25s;
-            text-align: center;
-        }
-
-        .nav-superior button:last-child {
-            border-right: none;
-        }
-
-        .nav-superior button:hover,
-        .nav-superior button.activo {
-            background-color: var(--verde-hover);
-            box-shadow: inset 0 -4px 0 var(--dorado);
-        }
-
-        /* ================= CONTENEDOR PRINCIPAL (LATERAL + CENTRAL AZUL) ================= */
-        .contenedor-principal {
-            display: flex;
-            flex: 1;
-        }
-
-        /* BARRA LATERAL IZQUIERDA (5 APARTADOS CON FLECHA) */
-        .nav-lateral {
-            width: 320px;
-            min-width: 280px;
-            background-color: var(--verde-nav);
-            border-right: 3px solid #073318;
-            padding: 15px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .nav-lateral-titulo {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--dorado);
-            padding: 0 8px 6px;
-            border-bottom: 1px solid var(--verde-borde);
-        }
-
-        .acordeon-item {
-            background-color: #0b4924;
-            border: 1px solid var(--verde-borde);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .acordeon-btn {
-            width: 100%;
-            background: transparent;
-            color: var(--blanco);
-            border: none;
-            padding: 13px 12px;
-            text-align: left;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .acordeon-btn:hover {
-            background-color: var(--verde-hover);
-        }
-
-        .flecha {
-            font-size: 0.85rem;
-            transition: transform 0.3s ease;
-            color: var(--dorado);
-        }
-
-        .acordeon-item.abierto .flecha {
-            transform: rotate(90deg);
-        }
-
-        .acordeon-contenido {
-            display: none;
-            background-color: #08381b;
-            padding: 12px;
-            font-size: 0.88rem;
-            border-top: 1px solid var(--verde-borde);
-            line-height: 1.5;
-        }
-
-        .acordeon-item.abierto .acordeon-contenido {
-            display: block;
-        }
-
-        .acordeon-contenido ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .acordeon-contenido a,
-        .btn-lateral-accion {
-            color: #a7f3d0;
-            text-decoration: none;
-            display: block;
-            padding: 6px 8px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 5px;
-            border: none;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-            font-size: 0.86rem;
-        }
-
-        .acordeon-contenido a:hover,
-        .btn-lateral-accion:hover {
-            background: rgba(255, 255, 255, 0.18);
-            color: var(--blanco);
-        }
-
-        /* ÁREA CENTRAL FONDO AZUL */
-        .area-central {
-            flex: 1;
-            background-color: var(--azul-fondo);
-            padding: 25px 30px;
-            overflow-y: auto;
-        }
-
-        .panel-contenido {
-            background-color: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .panel-contenido h2 {
-            color: var(--dorado);
-            border-bottom: 2px solid var(--dorado);
-            padding-bottom: 8px;
-            margin-bottom: 16px;
-            font-size: 1.5rem;
-        }
-
-        .panel-contenido h3 {
-            color: #90e0ef;
-            margin: 16px 0 8px;
-            font-size: 1.15rem;
-        }
-
-        .grid-tarjetas {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin-top: 15px;
-        }
-
-        .tarjeta-info {
-            background-color: var(--azul-claro);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 10px;
-            padding: 16px;
-        }
-
-        .tarjeta-info h4 {
-            color: var(--dorado);
-            margin-bottom: 8px;
-        }
-
-        .btn-pdf {
-            display: inline-block;
-            margin-top: 10px;
-            background-color: var(--verde-nav);
-            color: var(--blanco);
-            padding: 8px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            border: 1px solid var(--dorado);
-            cursor: pointer;
-        }
-
-        .btn-pdf:hover {
-            background-color: var(--verde-hover);
-        }
-
-        /* FORMULARIO DE GESTIONES CIUDADANAS */
-        .form-grupo {
-            margin-bottom: 14px;
-        }
-
-        .form-grupo label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            color: #e0fbfc;
-        }
-
-        .form-grupo input,
-        .form-grupo select,
-        .form-grupo textarea {
-            width: 100%;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            font-size: 0.95rem;
-            color: var(--texto-oscuro);
-        }
-
-        .alerta-privacidad {
-            background-color: rgba(15, 92, 46, 0.85);
-            border-left: 4px solid var(--dorado);
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            font-size: 0.92rem;
-        }
-
-        .mensaje-exito {
-            display: none;
-            background-color: #198754;
-            color: white;
-            padding: 14px;
-            border-radius: 8px;
-            margin-top: 15px;
-            font-weight: 600;
-        }
-
-        /* MODAL / VENTANA EMERGENTE */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            z-index: 5000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.activo {
-            display: flex;
-        }
-
-        .modal-caja {
-            background-color: var(--azul-fondo);
-            border: 2px solid var(--dorado);
-            border-radius: 12px;
-            max-width: 850px;
-            width: 100%;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 25px;
-            position: relative;
-        }
-
-        .modal-cerrar {
-            position: absolute;
-            top: 15px;
-            right: 18px;
-            background: #c1121f;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        footer {
-            background-color: #072947;
-            text-align: center;
-            padding: 14px;
-            font-size: 0.88rem;
-            border-top: 2px solid var(--verde-nav);
-        }
-
-        @media (max-width: 900px) {
-            .nav-superior {
-                grid-template-columns: 1fr;
-            }
-            .contenedor-principal {
-                flex-direction: column;
-            }
-            .nav-lateral {
-                width: 100%;
-                border-right: none;
-                border-bottom: 3px solid #073318;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMK - Estamos Mejorando Kanasín | Participación Ciudadana</title>
+<style>
+:root{--verde:#0f5c2e;--verde2:#187a3f;--azul:#0d3b66;--azul2:#1d5b96;--dorado:#f4b41a;--blanco:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:var(--azul);color:var(--blanco);min-height:100vh;display:flex;flex-direction:column}
+#pantalla-kukulcan{position:fixed;inset:0;background:linear-gradient(rgba(13,59,102,.85),rgba(15,92,46,.9));display:flex;justify-content:center;align-items:center;text-align:center;z-index:9999;padding:20px;cursor:pointer}
+#pantalla-kukulcan.oculto{display:none}
+.tarjeta{background:rgba(0,0,0,.55);border:3px solid var(--dorado);border-radius:16px;padding:35px 25px;max-width:720px}
+.tarjeta h1{color:var(--dorado);margin-bottom:10px}
+.btn{display:inline-block;background:var(--verde);color:#fff;padding:12px 24px;border:2px solid var(--dorado);border-radius:50px;font-weight:bold;cursor:pointer;text-decoration:none;margin-top:10px}
+.cintillo{background:#083d1d;text-align:center;padding:8px;font-size:.92rem}
+header{background:var(--verde);padding:15px 25px;border-bottom:2px solid var(--dorado)}
+nav{background:var(--verde);display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{background:var(--verde);color:#fff;border:none;border-right:1px solid #269c54;padding:14px 8px;font-weight:600;cursor:pointer}
+nav button:hover{background:var(--verde2)}
+.contenedor{display:flex;flex:1}
+aside{width:320px;background:var(--verde);padding:15px 10px;display:flex;flex-direction:column;gap:10px}
+aside button{width:100%;text-align:left;background:#0b4924;color:#fff;border:1px solid #269c54;border-radius:8px;padding:13px;cursor:pointer;font-weight:600}
+main{flex:1;padding:25px}
+.panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:25px}
+.panel h2{color:var(--dorado);border-bottom:2px solid var(--dorado);padding-bottom:8px;margin-bottom:16px}
+.alerta{background:rgba(15,92,46,.85);border-left:4px solid var(--dorado);padding:12px;border-radius:6px;margin-bottom:16px}
+label{display:block;margin:12px 0 5px;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;color:#1a1a1a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:15px}
+.card{background:var(--azul2);border-radius:10px;padding:16px}
+.card h4{color:var(--dorado);margin-bottom:8px}
+footer{background:#072947;text-align:center;padding:14px}
+@media(max-width:900px){nav{grid-template-columns:1fr}.contenedor{flex-direction:column}aside{width:100%}}
+</style>
 </head>
 <body>
 
-    <!-- ================= PANTALLA INICIAL DE KUKULCÁN ================= -->
-    <div id="pantalla-kukulcan" onclick="entrarAlSitio()">
-        <div class="tarjeta-bienvenida">
-            <img src="https://wikimedia.org" alt="Templo de Kukulcán - Cultura Maya Yucatán">
-            <h1>EMK - ESTAMOS MEJORANDO KANASÍN</h1>
-            <p>Página de carácter informativo y de difusión de ideas • Participación Ciudadana en Kanasín, Yucatán</p>
-            <button class="btn-entrar" type="button">Haz clic aquí para abrir la página de inicio</button>
-        </div>
-    </div>
+<div id="pantalla-kukulcan" onclick="this.classList.add('oculto')">
+  <div class="tarjeta">
+    <h1>🌞 EMK - ESTAMOS MEJORANDO KANASÍN 🏛️</h1>
+    <p>Página informativa y de difusión de ideas • Participación Ciudadana en Kanasín, Yucatán</p>
+    <button class="btn">Haz clic aquí para entrar</button>
+  </div>
+</div>
 
-    <!-- ================= CINTILLO SUPERIOR OBLIGATORIO ================= -->
-    <div class="cintillo-informativo">
-        Página de carácter informativo y de difusión de ideas participación ciudadana Kanasín, Yucatán
-    </div>
+<div class="cintillo">Página de carácter informativo y de difusión de ideas • Participación ciudadana Kanasín, Yucatán</div>
 
-    <!-- ================= ENCABEZADO DE MARCA ================= -->
-    <header class="banner-titulo">
-        <div>
-            <h1>EMK • ESTAMOS MEJORANDO KANASÍN</h1>
-            <span>Participación Ciudadana y Organización Vecinal • Kanasín, Yucatán</span>
-        </div>
-        <button class="btn-pdf" onclick="volverPortada()">Ver Portada Kukulcán</button>
-    </header>
+<header>
+  <h1>EMK • ESTAMOS MEJORANDO KANASÍN</h1>
+  <span>Participación Ciudadana y Organización Vecinal • Kanasín, Yucatán</span>
+</header>
 
-    <!-- ================= BARRA DE NAVEGACIÓN SUPERIOR (5 APARTADOS) ================= -->
-    <nav class="nav-superior" aria-label="Navegación Principal Superior">
-        <button type="button" onclick="abrirModalQuienSoy()">1. Quién Soy (Videos, Fotos y PDF)</button>
-        <button type="button" onclick="mostrarSeccionCentral('leyes', this)">2. Leyes Municipales, INE e IEPAC</button>
-        <button type="button" onclick="mostrarSeccionCentral('asambleas', this)">3. Asambleas y Formatos PDF</button>
-        <button type="button" onclick="mostrarSeccionCentral('marco-juridico', this)">4. Marco Jurídico Proceso Ordinario</button>
-        <button type="button" onclick="mostrarSeccionCentral('comites', this)">5. Comités Vecinales EMK</button>
-    </nav>
+<nav>
+  <button onclick="mostrar('quien')">1. Quién Soy</button>
+  <button onclick="mostrar('leyes')">2. Leyes, INE e IEPAC</button>
+  <button onclick="mostrar('asambleas')">3. Asambleas y PDF</button>
+  <button onclick="mostrar('marco')">4. Marco Jurídico</button>
+  <button onclick="mostrar('comites')">5. Comités Vecinales</button>
+</nav>
 
-    <!-- ================= CONTENIDO PRINCIPAL ================= -->
-    <div class="contenedor-principal">
+<div class="contenedor">
+<aside>
+  <button onclick="mostrar('buzon')">📝 1. Enviar Gestión por Colonia</button>
+  <button onclick="mostrar('servicios')">📄 2. Servicios Públicos PDF</button>
+  <button onclick="mostrar('galeria')">📸 3. Videos y Fotos de Colonias</button>
+  <button onclick="mostrar('contacto')">📞 4. Contacto Directo</button>
+  <button onclick="mostrar('admin')">🔒 5. Buzón Privado Administrador</button>
+</aside>
 
-        <!-- BARRA DE NAVEGACIÓN LATERAL IZQUIERDA (5 APARTADOS CON FLECHA) -->
-        <aside class="nav-lateral" aria-label="Menú Lateral de Gestiones">
-            <div class="nav-lateral-titulo">Menú de Atención Ciudadana</div>
+<main>
+<section id="sec-buzon" class="panel seccion">
+  <h2>Lista de Colonias de Kanasín • Envío Confidencial</h2>
+  <div class="alerta"><strong>Aviso:</strong> Tu gestión no se publica. Al enviar, se abrirá tu WhatsApp para mandarla directo a Eduardo Javier Mora González.</div>
+  <form onsubmit="enviarWhatsApp(event)">
+    <label>Colonia o Fraccionamiento:</label>
+    <select id="colonia" required>
+      <option value="">-- Selecciona una colonia --</option>
+      <option>Kanasín Centro</option><option>Mulchechén</option><option>San Pedro Nohpat</option>
+      <option>CROC</option><option>Cuauhtémoc</option><option>Francisco Villa Oriente</option>
+      <option>Reparto Granjas</option><option>Santa Isabel</option><option>Cecilio Chí</option>
+      <option>Leona Vicario</option><option>Los Héroes</option><option>Villas de Oriente</option>
+      <option>San Camilo</option><option>Santa Rosa</option><option>Otra colonia / comisaría</option>
+    </select>
+    <label>Nombre completo:</label>
+    <input id="nombre" required placeholder="Escribe tu nombre completo">
+    <label>Teléfono de contacto:</label>
+    <input id="telefono" type="tel" required placeholder="Ej. 999 000 0000">
+    <label>Tipo de participación:</label>
+    <select id="tipo">
+      <option>Gestión de Servicio Público</option>
+      <option>Iniciativa Ciudadana</option>
+      <option>Reporte Comunitario</option>
+    </select>
+    <label>Describe tu gestión o iniciativa:</label>
+    <textarea id="descripcion" rows="4" required placeholder="Calle, ubicación exacta y necesidad..."></textarea>
+    <button class="btn" type="submit">Enviar por WhatsApp de Forma Confidencial</button>
+  </form>
+</section>
 
-            <!-- APARTADO 1 -->
-            <div class="acordeon-item">
-                <button type="button" class="acordeon-btn" onclick="toggleAcordeon(this)">
-                    <span>1. Iniciativas y Gestiones de Servicios Públicos (PDF)</span>
-                    <span class="flecha">▶</span>
-                </button>
-                <div class="acordeon-contenido">
-                    <ul>
-                        <li><button class="btn-lateral-accion" onclick="mostrarSeccionCentral('servicios-pdf')">📄 Alumbrado Público y Bacheo (PDF)</button></li>
-                        <li><button class="btn-lateral-accion" onclick="mostrarSeccionCentral('servicios-pdf')">📄 Recolección de Residuos Sólidos (PDF)</button></li>
-                        <li><button class="btn-lateral-accion" onclick="mostrarSeccionCentral('servicios-pdf')">📄 Agua Potable y Parques Públicos (PDF)</button></li>
-                        <li><button class="btn-lateral-accion" onclick="mostrarSeccionCentral('servicios-pdf')">📄 Seguridad Vial y Transporte (PDF)</button></li>
-                    </ul>
-                </div>
-            </div>
+<section id="sec-quien" class="panel seccion" style="display:none">
+  <h2>Quién Soy • Eduardo Javier Mora González</h2>
+  <p>Ciudadano comprometido con el bienestar, la transparencia y la participación vecinal en Kanasín, Yucatán. A través de EMK impulsamos el diálogo directo con las familias.</p>
+  <div class="grid">
+    <div class="card"><h4>🎥 Mis Videos</h4><p>Recorridos y propuestas ciudadanas.</p></div>
+    <div class="card"><h4>📸 Mis Fotos</h4><p>Trabajo territorial y asambleas vecinales.</p></div>
+    <div class="card"><h4>📄 Propuestas PDF</h4><p>Plan de trabajo e iniciativas.</p></div>
+  </div>
+</section>
 
-            <!-- APARTADO 2 -->
-            <div class="acordeon-item">
-                <button type="button" class="acordeon-btn" onclick="toggleAcordeon(this)">
-                    <span>2. Videos y Fotos de Colonias de Kanasín</span>
-                    <span class="flecha">▶</span>
-                </button>
-                <div class="acordeon-contenido">
-                    <ul>
-                        <li><button class="btn-lateral-accion" onclick="mostrarSeccionCentral('galeria-colonias')">📸 Galería Fotográfica por Colonia</button></li>
-                        <li><button class="btn-lateral-accion" onclick="mostrarSeccionCentral('galeria-colonias')">🎥 Recorridos y Reportes en Video</button></li>
-                    </ul>
-                </div>
-            </div>
+<section id="sec-leyes" class="panel seccion" style="display:none">
+  <h2>Leyes Municipales, INE e IEPAC</h2>
+  <div class="grid">
+    <div class="card"><h4>Ley de Gobierno de los Municipios de Yucatán</h4><p>Organización del Ayuntamiento y servicios públicos.</p><a class="btn" href="https://congresoyucatan.gob.mx" target="_blank">Consultar</a></div>
+    <div class="card"><h4>INE Federal</h4><p>Derechos político-electorales y participación ciudadana.</p><a class="btn" href="https://ine.mx" target="_blank">Portal INE</a></div>
+    <div class="card"><h4>IEPAC Yucatán</h4><p>Plebiscito, referéndum e iniciativa popular.</p><a class="btn" href="https://iepac.mx" target="_blank">Portal IEPAC</a></div>
+  </div>
+</section>
 
-            <!-- APARTADO 3 -->
-            <div class="acordeon-item abierto">
-                <button type="button" class="acordeon-btn" onclick="toggleAcordeon(this)">
-                    <span>3. Lista de Colonias: Subir Gestiones e Iniciativas</span>
-                    <span class="flecha">▶</span>
-                </button>
-                <div class="acordeon-contenido">
-                    <p style="margin-bottom:8px;">Envía tu solicitud de forma confidencial. Solo el administrador puede visualizar los trámites recibidos.</p>
-                    <button class="btn-lateral-accion" onclick="mostrarSeccionCentral('buzon-colonias')">📝 Abrir Formulario por Colonia</button>
-                </div>
-            </div>
+<section id="sec-asambleas" class="panel seccion" style="display:none">
+  <h2>Asambleas y Formatos PDF</h2>
+  <p>Diálogo directo en colonias y comisarías de Kanasín.</p>
+</section>
 
-            <!-- APARTADO 4 -->
-            <div class="acordeon-item">
-                <button type="button" class="acordeon-btn" onclick="toggleAcordeon(this)">
-                    <span>4. Contacto Directo y Teléfono</span>
-                    <span class="flecha">▶</span>
-                </button>
-                <div class="acordeon-contenido">
-                    <p><strong>Eduardo Javier Mora González</strong></p>
-                    <p style="margin:6px 0;">📞 Teléfono / WhatsApp:<br>
-                        <a href="tel:9997646962">999 764 6962</a>
-                    </p>
-                    <p>✉️ Correo electrónico:<br>
-                        <a href="mailto:eduardojaviermoragonzalez68@gmail.com" style="word-break: break-all;">eduardojaviermoragonzalez68@gmail.com</a>
-                    </p>
-                </div>
-            </div>
+<section id="sec-marco" class="panel seccion" style="display:none">
+  <h2>Marco Jurídico • Proceso Ordinario</h2>
+  <div class="grid">
+    <div class="card"><h4>Art. 8° Derecho de Petición</h4><p>Peticiones respetuosas por escrito ante cualquier autoridad.</p></div>
+    <div class="card"><h4>Art. 6° y 7° Libertad de Expresión</h4><p>Difusión libre de ideas y propuestas.</p></div>
+    <div class="card"><h4>Art. 9° y 35° Libre Asociación</h4><p>Asociarse pacíficamente en asuntos públicos.</p></div>
+  </div>
+</section>
 
-            <!-- APARTADO 5 -->
-            <div class="acordeon-item">
-                <button type="button" class="acordeon-btn" onclick="toggleAcordeon(this)">
-                    <span>5. Buzón Privado (Solo Administrador)</span>
-                    <span class="flecha">▶</span>
-                </button>
-                <div class="acordeon-contenido">
-                    <p style="margin-bottom:8px;">Área restringida para revisión interna de iniciativas y gestiones ciudadanas.</p>
-                    <button class="btn-lateral-accion" onclick="mostrarSeccionCentral('panel-admin')">🔒 Ingresar como Administrador</button>
-                </div>
-            </div>
-        </aside>
+<section id="sec-comites" class="panel seccion" style="display:none">
+  <h2>Comités Vecinales EMK</h2>
+  <p>Vecinos organizados por calle y colonia. Únete al 999 764 6962.</p>
+</section>
 
-        <!-- ================= ÁREA CENTRAL DE CONTENIDO (FONDO AZUL) ================= -->
-        <main class="area-central" id="contenedor-central">
+<section id="sec-servicios" class="panel seccion" style="display:none">
+  <h2>Servicios Públicos Municipales</h2>
+  <div class="grid">
+    <div class="card"><h4>Basura</h4><p>Recolección de residuos sólidos por colonias.</p></div>
+    <div class="card"><h4>Alumbrado</h4><p>Luminarias y calles seguras.</p></div>
+    <div class="card"><h4>Parques</h4><p>Rescate de áreas verdes y deportivas.</p></div>
+  </div>
+</section>
 
-            <!-- SECCIÓN POR DEFECTO: BUZÓN POR COLONIA -->
-            <section id="sec-buzon-colonias" class="panel-contenido seccion-dinamica">
-                <h2>Lista de Colonias de Kanasín • Envío Confidencial de Gestiones e Iniciativas</h2>
-                <div class="alerta-privacidad">
-                    <strong>Aviso de Confidencialidad:</strong> Por seguridad y protección de datos personales, una vez que envíes tu gestión o iniciativa, <strong>nadie más podrá ver tu trámite en la página pública</strong>. Únicamente el titular del proyecto (Eduardo Javier Mora González) tiene acceso para dar seguimiento.
-                </div>
+<section id="sec-galeria" class="panel seccion" style="display:none">
+  <h2>Videos y Fotos de Colonias</h2>
+  <p>Recorridos ciudadanos y estado de calles y servicios.</p>
+</section>
 
-                <form id="form-gestion-ciudadana" onsubmit="guardarGestionPrivada(event)">
-                    <div class="form-grupo">
-                        <label for="colonia">Selecciona tu Colonia o Fraccionamiento en Kanasín:</label>
-                        <select id="colonia" required>
-                            <option value="">-- Selecciona una colonia --</option>
-                            <option value="Kanasín Centro">Kanasín Centro</option>
-                            <option value="Mulchechén">Mulchechén</option>
-                            <option value="San Pedro Nohpat">San Pedro Nohpat</option>
-                            <option value="CROC">CROC</option>
-                            <option value="Cuauhtémoc">Cuauhtémoc</option>
-                            <option value="Francisco Villa Oriente">Francisco Villa Oriente</option>
-                            <option value="Reparto Granjas">Reparto Granjas</option>
-                            <option value="Santa Isabel">Santa Isabel</option>
-                            <option value="Cecilio Chí">Cecilio Chí</option>
-                            <option value="Leona Vicario">Leona Vicario</option>
-                            <option value="Los Héroes">Los Héroes</option>
-                            <option value="Villas de Oriente">Villas de Oriente</option>
-                            <option value="San Camilo">San Camilo</option>
-                            <option value="Santa Rosa">Santa Rosa</option>
-                            <option value="Otra colonia / comisaría">Otra colonia o comisaría de Kanasín</option>
-                        </select>
-                    </div>
+<section id="sec-contacto" class="panel seccion" style="display:none">
+  <h2>Contacto Directo</h2>
+  <p><strong>Eduardo Javier Mora González</strong></p>
+  <p>📞 <a href="tel:9997646962" style="color:#fff">999 764 6962</a></p>
+  <p>✉️ eduardojaviermoragonzalez68@gmail.com</p>
+  <a class="btn" href="https://wa.me/529997646962" target="_blank">WhatsApp Directo</a>
+</section>
 
-                    <div class="form-grupo">
-                        <label for="nombre-ciudadano">Nombre completo del ciudadano(a):</label>
-                        <input type="text" id="nombre-ciudadano" placeholder="Escribe tu nombre completo" required>
-                    </div>
+<section id="sec-admin" class="panel seccion" style="display:none">
+  <h2>Panel Privado • Solo Administrador</h2>
+  <p>Las gestiones ahora llegan por WhatsApp. Este panel es solo de revisión local.</p>
+  <label>Contraseña de acceso:</label>
+  <input type="password" id="clave-admin" placeholder="Ingresa la contraseña">
+  <button class="btn" onclick="verificarAdmin()">Desbloquear</button>
+  <div id="resultado-admin" style="margin-top:15px"></div>
+</section>
+</main>
+</div>
 
-                    <div class="form-grupo">
-                        <label for="telefono-ciudadano">Teléfono de contacto (para avisarte del seguimiento):</label>
-                        <input type="tel" id="telefono-ciudadano" placeholder="Ej. 999 000 0000" required>
-                    </div>
+<footer>EMK - Estamos Mejorando Kanasín • Tel: 999 764 6962 • eduardojaviermoragonzalez68@gmail.com</footer>
 
-                    <div class="form-grupo">
-                        <label for="tipo-tramite">Tipo de participación:</label>
-                        <select id="tipo-tramite" required>
-                            <option value="Gestión de Servicio Público">Gestión de Servicio Público (Bacheo, Alumbrado, Agua, Basura)</option>
-                            <option value="Iniciativa Ciudadana">Iniciativa o Propuesta Vecinal</option>
-                            <option value="Reporte Comunitario">Reporte Comunitario</option>
-                        </select>
-                    </div>
-
-                    <div class="form-grupo">
-                        <label for="descripcion-tramite">Describe tu gestión o iniciativa (ubicación exacta, calle y necesidad):</label>
-                        <textarea id="descripcion-tramite" rows="4" placeholder="Detalla aquí tu solicitud..." required></textarea>
-                    </div>
-
-                    <div class="form-grupo">
-                        <label for="archivo-evidencia">Adjuntar documento PDF o fotografía (opcional):</label>
-                        <input type="file" id="archivo-evidencia" accept=".pdf,image/*">
-                    </div>
-
-                    <button type="submit" class="btn-pdf">Enviar Gestión de Forma Confidencial</button>
-                </form>
-
-                <div id="mensaje-confirmacion" class="mensaje-exito">
-                    ✅ Tu gestión/iniciativa ha sido registrada de forma confidencial. Por privacidad ciudadana, el registro quedó oculto al público y solo podrá ser revisado por el coordinador de EMK.
-                </div>
-            </section>
-
-            <!-- SECCIÓN 2 SUPERIOR: LEYES MUNICIPALES, 3 NIVELES, INE E IEPAC -->
-            <section id="sec-leyes" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Leyes de Gobierno Municipal, Tres Niveles de Gobierno, INE e IEPAC</h2>
-                <p>Consulta el sustento legal que respalda el derecho a la participación ciudadana y la organización municipal en Kanasín, Yucatán.</p>
-
-                <div class="grid-tarjetas">
-                    <div class="tarjeta-info">
-                        <h4>Ley de Gobierno de los Municipios del Estado de Yucatán</h4>
-                        <p>Regula la organización, funcionamiento, atribuciones del Ayuntamiento, servicios públicos municipales y los mecanismos de participación vecinal en Yucatán.</p>
-                        <a class="btn-pdf" href="https://congresoyucatan.gob.mx" target="_blank" rel="noopener">Consultar Legislación Yucatán</a>
-                    </div>
-
-                    <div class="tarjeta-info">
-                        <h4>Leyes de los Tres Niveles de Gobierno</h4>
-                        <p><strong>Federal:</strong> Constitución Política de los Estados Unidos Mexicanos (Art. 1°, 6°, 8°, 9°, 35° y 115° sobre municipio libre).<br>
-                        <strong>Estatal:</strong> Constitución Política del Estado de Yucatán.<br>
-                        <strong>Municipal:</strong> Bandos de Policía y Gobierno y Reglamentos de Kanasín.</p>
-                    </div>
-
-                    <div class="tarjeta-info">
-                        <h4>Artículos del INE Federal (Participación Ciudadana)</h4>
-                        <p>Ley General de Instituciones y Procedimientos Electorales (LGIPE) y Ley Federal de Consulta Popular: derechos político-electorales, libre asociación y difusión de ideas.</p>
-                        <a class="btn-pdf" href="https://ine.mx" target="_blank" rel="noopener">Portal Oficial INE</a>
-                    </div>
-
-                    <div class="tarjeta-info">
-                        <h4>Artículos del IEPAC Yucatán (Participación Ciudadana)</h4>
-                        <p>Ley de Participación Ciudadana que regula el Plebiscito, Referéndum e Iniciativa Popular en el Estado de Yucatán, supervisada por el Instituto Electoral y de Participación Ciudadana de Yucatán.</p>
-                        <a class="btn-pdf" href="https://iepac.mx" target="_blank" rel="noopener">Portal Oficial IEPAC Yucatán</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 3 SUPERIOR: ASAMBLEAS Y FORMATOS PDF -->
-            <section id="sec-asambleas" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Asambleas de Cercanía a la Gente y Formatos PDF</h2>
-                <p>Espacios de diálogo directo en las colonias y comisarías de Kanasín para escuchar propuestas y construir soluciones colectivas.</p>
-
-                <div class="grid-tarjetas">
-                    <div class="tarjeta-info">
-                        <h4>📄 Formato PDF: Acta de Asamblea Vecinal</h4>
-                        <p>Documento base para registrar acuerdos, asistentes y prioridades detectadas en reuniones de colonia.</p>
-                        <button class="btn-pdf" onclick="alert('Enlaza aquí tu archivo: formatos/acta-asamblea.pdf')">Descargar Formato PDF</button>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>📄 Formato PDF: Cédula de Gestión Comunitaria</h4>
-                        <p>Formato imprimible para recabar firmas y peticiones de mejora urbana ante autoridades municipales.</p>
-                        <button class="btn-pdf" onclick="alert('Enlaza aquí tu archivo: formatos/cedula-gestion.pdf')">Descargar Formato PDF</button>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>🗓️ Calendario de Asambleas en Colonias</h4>
-                        <p>Consulta las próximas visitas territoriales en Kanasín Centro, Mulchechén, Reparto Granjas y San Pedro Nohpat.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 4 SUPERIOR: MARCO JURÍDICO PROCESO ORDINARIO -->
-            <section id="sec-marco-juridico" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Marco Jurídico de Participación Ciudadana • Proceso Ordinario</h2>
-                <p>Lineamientos legales aplicables durante el periodo ordinario para la difusión de ideas, organización ciudadana y rendición de cuentas sin vulnerar la normativa electoral.</p>
-                <div class="grid-tarjetas">
-                    <div class="tarjeta-info">
-                        <h4>1. Derecho de Petición (Art. 8° Constitucional)</h4>
-                        <p>Todo ciudadano tiene derecho a formular peticiones respetuosas por escrito ante cualquier autoridad municipal, estatal o federal, y a recibir respuesta en breve término.</p>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>2. Libertad de Expresión y Difusión de Ideas (Art. 6° y 7°)</h4>
-                        <p>Difusión libre de análisis, diagnósticos comunitarios y propuestas de mejora para el bienestar social de Kanasín durante tiempos ordinarios.</p>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>3. Derecho de Libre Asociación (Art. 9° y 35° Fracc. III)</h4>
-                        <p>Derecho de los ciudadanos mexicanos a asociarse individual y libremente para tomar parte en forma pacífica en los asuntos públicos del municipio y del país.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 5 SUPERIOR: COMITÉS VECINALES EMK -->
-            <section id="sec-comites" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Comités Vecinales de Kanasín • EMK Estamos Mejorando Kanasín</h2>
-                <p>Red de vecinos organizados por calle, manzana y colonia para vigilar los servicios públicos, promover el apoyo mutuo y presentar iniciativas ciudadanas.</p>
-                <div class="grid-tarjetas">
-                    <div class="tarjeta-info">
-                        <h4>¿Qué hace un Comité Vecinal EMK?</h4>
-                        <p>• Detecta necesidades urgentes de su colonia.<br>• Organiza jornadas de limpieza y prevención.<br>• Documenta gestiones para darles seguimiento institucional.</p>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>Únete a tu Comité de Colonia</h4>
-                        <p>Comunícate al <strong>999 764 6962</strong> o envía un correo a <strong>eduardojaviermoragonzalez68@gmail.com</strong> para integrar el comité de tu colonia.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN LATERAL 1: INICIATIVAS Y GESTIONES PDF -->
-            <section id="sec-servicios-pdf" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Iniciativas y Gestiones de Servicios Públicos Municipales (PDF)</h2>
-                <p>Documentos técnicos y propuestas ciudadanas por rubro para el mejoramiento de las colonias de Kanasín:</p>
-                <div class="grid-tarjetas">
-                    <div class="tarjeta-info">
-                        <h4>📄 Propuesta Integral de Recolección de Residuos Sólidos</h4>
-                        <p>Esquema operativo por turnos, rutas por colonias y comités de vigilancia ciudadana.</p>
-                        <button class="btn-pdf" onclick="alert('Enlazar archivo: pdf/residuos-kanasin.pdf')">Ver / Descargar PDF</button>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>📄 Gestión de Alumbrado Público y Calles Seguras</h4>
-                        <p>Diagnóstico de luminarias y propuesta de atención prioritaria en zonas escolares y avenidas.</p>
-                        <button class="btn-pdf" onclick="alert('Enlazar archivo: pdf/alumbrado-kanasin.pdf')">Ver / Descargar PDF</button>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>📄 Rehabilitación de Parques y Espacios Deportivos</h4>
-                        <p>Iniciativa vecinal para el rescate de áreas verdes en colonias y fraccionamientos.</p>
-                        <button class="btn-pdf" onclick="alert('Enlazar archivo: pdf/parques-kanasin.pdf')">Ver / Descargar PDF</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN LATERAL 2: VIDEOS Y FOTOS DE COLONIAS -->
-            <section id="sec-galeria-colonias" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Videos y Fotos de Colonias de Kanasín</h2>
-                <p>Evidencia visual de recorridos ciudadanos, estado de calles, servicios públicos y actividades comunitarias.</p>
-                <div class="grid-tarjetas">
-                    <div class="tarjeta-info">
-                        <h4>📸 Colonia Kanasín Centro</h4>
-                        <p>Registro fotográfico de reuniones vecinales y diagnóstico urbano.</p>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>🎥 Recorrido en Mulchechén y San Pedro Nohpat</h4>
-                        <p>Video informativo sobre gestiones de pavimentación y alumbrado.</p>
-                    </div>
-                    <div class="tarjeta-info">
-                        <h4>📸 Fraccionamientos y Comisarías</h4>
-                        <p>Galería de participación ciudadana y asambleas informativas.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN LATERAL 5: PANEL ADMINISTRADOR PRIVADO -->
-            <section id="sec-panel-admin" class="panel-contenido seccion-dinamica" style="display:none;">
-                <h2>Panel Privado de Revisión • Solo Administrador</h2>
-                <p>Ingresa tu clave de administrador para ver las gestiones e iniciativas enviadas por los ciudadanos.</p>
-                <div style="max-width: 400px; margin-top: 15px;">
-                    <div class="form-grupo">
-                        <label for="clave-admin">Contraseña de acceso:</label>
-                        <input type="password" id="clave-admin" placeholder="Ingresa la contraseña">
-                    </div>
-                    <button type="button" class="btn-pdf" onclick="verificarAdmin()">Desbloquear Trámites</button>
-                </div>
-                <div id="lista-tramites-privados" style="margin-top: 20px; display: none;"></div>
-            </section>
-
-        </main>
-    </div>
-
-    <!-- ================= VENTANA MODAL: QUIÉN SOY ================= -->
-    <div id="modal-quien-soy" class="modal-overlay">
-        <div class="modal-caja">
-            <button type="button" class="modal-cerrar" onclick="cerrarModalQuienSoy()">✕</button>
-            <h2 style="color: var(--dorado); margin-bottom: 12px;">Quién Soy • Eduardo Javier Mora González</h2>
-            <p style="margin-bottom: 15px; line-height: 1.6;">
-                Ciudadano comprometido con el bienestar, la transparencia y la participación vecinal en <strong>Kanasín, Yucatán</strong>. A través de la iniciativa <strong>EMK - Estamos Mejorando Kanasín</strong>, impulsamos el diálogo directo con las familias de nuestras colonias para construir soluciones reales.
-            </p>
-            <div class="grid-tarjetas">
-                <div class="tarjeta-info">
-                    <h4>🎥 Mis Videos</h4>
-                    <p>Cápsulas informativas, recorridos por colonias y propuestas ciudadanas.</p>
-                    <button class="btn-pdf" onclick="alert('Aquí puedes insertar tus videos de YouTube o Facebook')">Ver Galería de Videos</button>
-                </div>
-                <div class="tarjeta-info">
-                    <h4>📸 Mis Fotos</h4>
-                    <p>Archivo fotográfico del trabajo territorial y asambleas vecinales en Kanasín.</p>
-                    <button class="btn-pdf" onclick="alert('Aquí puedes enlazar tu carpeta de fotos')">Ver Álbum Fotográfico</button>
-                </div>
-                <div class="tarjeta-info">
-                    <h4>📄 Documentos y Propuestas PDF</h4>
-                    <p>Descarga mi plan de trabajo territorial, manifiesto ciudadano e iniciativas.</p>
-                    <button class="btn-pdf" onclick="alert('Enlazar archivo: pdf/plan-trabajo-emk.pdf')">Descargar PDF</button>
-                </div>
-            </div>
-            <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);">
-                <strong>Contacto directo:</strong> 📞 999 764 6962 | ✉️ eduardojaviermoragonzalez68@gmail.com
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= PIE DE PÁGINA ================= -->
-    <footer>
-        EMK - Estamos Mejorando Kanasín • Participación Ciudadana Kanasín, Yucatán • Tel: 999 764 6962 • eduardojaviermoragonzalez68@gmail.com
-    </footer>
-
-    <!-- ================= SCRIPTS DE INTERACTIVIDAD ================= -->
-    <script>
-        function entrarAlSitio() {
-            document.getElementById('pantalla-kukulcan').classList.add('oculto');
-        }
-
-        function volverPortada() {
-            document.getElementById('pantalla-kukulcan').classList.remove('oculto');
-        }
-
-        function toggleAcordeon(boton) {
-            const item = boton.parentElement;
-            item.classList.toggle('abierto');
-        }
-
-        function mostrarSeccionCentral(idSeccion, botonActivo) {
-            const secciones = document.querySelectorAll('.seccion-dinamica');
-            secciones.forEach(sec => sec.style.display = 'none');
-
-            const botonesSup = document.querySelectorAll('.nav-superior button');
-            botonesSup.forEach(btn => btn.classList.remove('activo'));
-            if (botonActivo) {
-                botonActivo.classList.add('activo');
-            }
-
-            const objetivo = document.getElementById('sec-' + idSeccion);
-            if (objetivo) {
-                objetivo.style.display = 'block';
-            }
-        }
-
-        function abrirModalQuienSoy() {
-            document.getElementById('modal-quien-soy').classList.add('activo');
-        }
-
-        function cerrarModalQuienSoy() {
-            document.getElementById('modal-quien-soy').classList.remove('activo');
-        }
-
-        function guardarGestionPrivada(event) {
-            event.preventDefault();
-
-            const registro = {
-                fecha: new Date().toLocaleString('es-MX'),
-                colonia: document.getElementById('colonia').value,
-                nombre: document.getElementById('nombre-ciudadano').value,
-                telefono: document.getElementById('telefono-ciudadano').value,
-                tipo: document.getElementById('tipo-tramite').value,
-                descripcion: document.getElementById('descripcion-tramite').value
-            };
-
-            const listaActual = JSON.parse(localStorage.getItem('emk_gestiones_privadas') || '[]');
-            listaActual.push(registro);
-            localStorage.setItem('emk_gestiones_privadas', JSON.stringify(listaActual));
-
-            document.getElementById('form-gestion-ciudadana').reset();
-            const msg = document.getElementById('mensaje-confirmacion');
-            msg.style.display = 'block';
-            setTimeout(() => { msg.style.display = 'none'; }, 7000);
-        }
-
-        function verificarAdmin() {
-            const clave = document.getElementById('clave-admin').value;
-            const contenedor = document.getElementById('lista-tramites-privados');
-
-            if (clave === 'EMK2027') {
-                const registros = JSON.parse(localStorage.getItem('emk_gestiones_privadas') || '[]');
-                contenedor.style.display = 'block';
-
-                if (registros.length === 0) {
-                    contenedor.innerHTML = '<p>No hay gestiones registradas todavía en este navegador.</p>';
-                    return;
-                }
-
-                let html = '<h3>Trámites Recibidos (' + registros.length + ')</h3>';
-                registros.forEach((r, index) => {
-                    html += `
-                        <div class="tarjeta-info" style="margin-bottom:12px;">
-                            <h4>#${index + 1} • ${r.colonia} (${r.tipo})</h4>
-                            <p><strong>Fecha:</strong> ${r.fecha}</p>
-                            <p><strong>Ciudadano:</strong> ${r.nombre} | <strong>Tel:</strong> ${r.telefono}</p>
-                            <p><strong>Detalle:</strong> ${r.descripcion}</p>
-                        </div>
-                    `;
-                });
-                contenedor.innerHTML = html;
-            } else {
-                alert('Contraseña incorrecta. Acceso exclusivo para el administrador.');
-            }
-        }
-    </script>
+<script>
+function mostrar(id){
+  document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+  document.getElementById('sec-'+id).style.display='block';
+}
+function enviarWhatsApp(event){
+  event.preventDefault();
+  const colonia=document.getElementById('colonia').value;
+  const nombre=document.getElementById('nombre').value;
+  const telefono=document.getElementById('telefono').value;
+  const tipo=document.getElementById('tipo').value;
+  const descripcion=document.getElementById('descripcion').value;
+  const mensaje=encodeURIComponent(
+    `Hola Morita, soy ${nombre}\nColonia: ${colonia}\nTeléfono: ${telefono}\nTipo: ${tipo}\nGestión: ${descripcion}`
+  );
+  window.open(`https://wa.me/529997646962?text=${mensaje}`,'_blank');
+}
+function verificarAdmin(){
+  const clave=document.getElementById('clave-admin').value;
+  if(clave==='TU_CLAVE_NUEVA'){
+    document.getElementById('resultado-admin').innerHTML='<p>✅ Acceso correcto. Revisa tu WhatsApp, ahí llegan las gestiones.</p>';
+  }else{
+    alert('Contraseña incorrecta. Acceso exclusivo para el administrador.');
+  }
+}
+</script>
 </body>
 </html>
