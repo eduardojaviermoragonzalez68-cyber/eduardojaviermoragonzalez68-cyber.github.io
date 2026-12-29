@@ -5,40 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EMK - Estamos Mejorando Kanasín | Participación Ciudadana</title>
 <style>
-:root{--verde:#0f5c2e;--verde2:#187a3f;--azul:#0d3b66;--azul2:#1d5b96;--dorado:#f4b41a;--blanco:#fff}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:var(--azul);color:var(--blanco);min-height:100vh;display:flex;flex-direction:column}
-#pantalla-kukulcan{position:fixed;inset:0;background:linear-gradient(rgba(13,59,102,.85),rgba(15,92,46,.9));display:flex;justify-content:center;align-items:center;text-align:center;z-index:9999;padding:20px;cursor:pointer}
-#pantalla-kukulcan.oculto{display:none}
-.tarjeta{background:rgba(0,0,0,.55);border:3px solid var(--dorado);border-radius:16px;padding:35px 25px;max-width:720px}
-.tarjeta h1{color:var(--dorado);margin-bottom:10px}
-.btn{display:inline-block;background:var(--verde);color:#fff;padding:12px 24px;border:2px solid var(--dorado);border-radius:50px;font-weight:bold;cursor:pointer;text-decoration:none;margin-top:10px}
-.cintillo{background:#083d1d;text-align:center;padding:8px;font-size:.92rem}
-header{background:var(--verde);padding:15px 25px;border-bottom:2px solid var(--dorado)}
-nav{background:var(--verde);display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{background:var(--verde);color:#fff;border:none;border-right:1px solid #269c54;padding:14px 8px;font-weight:600;cursor:pointer}
-nav button:hover{background:var(--verde2)}
-.contenedor{display:flex;flex:1}
-aside{width:320px;background:var(--verde);padding:15px 10px;display:flex;flex-direction:column;gap:10px}
-aside button{width:100%;text-align:left;background:#0b4924;color:#fff;border:1px solid #269c54;border-radius:8px;padding:13px;cursor:pointer;font-weight:600}
-main{flex:1;padding:25px}
-.panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:25px}
-.panel h2{color:var(--dorado);border-bottom:2px solid var(--dorado);padding-bottom:8px;margin-bottom:16px}
-.alerta{background:rgba(15,92,46,.85);border-left:4px solid var(--dorado);padding:12px;border-radius:6px;margin-bottom:16px}
-label{display:block;margin:12px 0 5px;font-weight:600}
-input,select,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;color:#1a1a1a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:15px}
-.card{background:var(--azul2);border-radius:10px;padding:16px}
-.card h4{color:var(--dorado);margin-bottom:8px}
-footer{background:#072947;text-align:center;padding:14px}
-@media(max-width:900px){nav{grid-template-columns:1fr}.contenedor{flex-direction:column}aside{width:100%}}
+:root {
+  --azul-oscuro: #002366;
+  --azul-pan: #00338D;
+  --azul-medio: #0055B8;
+  --azul-claro: #E6F0FA;
+  --blanco: #FFFFFF;
+  --gris-borde: #CBD5E1;
+  --texto-oscuro: #0F172A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+body {
+  background: var(--azul-claro);
+  color: var(--texto-oscuro);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#pantalla-kukulcan {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 35, 102, 0.94), rgba(0, 85, 184, 0.92));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 9999;
+  padding: 20px;
+  cursor: pointer;
+}
+#pantalla-kukulcan.oculto { display: none; }
+
+.tarjeta {
+  background: var(--blanco);
+  color: var(--azul-pan);
+  border: 4px solid var(--azul-medio);
+  border-radius: 16px;
+  padding: 35px 25px;
+  max-width: 720px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.tarjeta h1 { color: var(--azul-pan); margin-bottom: 10px; }
+.tarjeta p { color: var(--texto-oscuro); font-weight: 500; }
+
+.btn {
+  display: inline-block;
+  background: var(--azul-pan);
+  color: var(--blanco);
+  padding: 12px 24px;
+  border: 2px solid var(--azul-pan);
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 14px;
+  transition: 0.2s;
+}
+.btn:hover { background: var(--azul-medio); border-color: var(--azul-medio); }
+
+.cintillo {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 8px;
+  font-size: .92rem;
+}
+
+header {
+  background: var(--azul-pan);
+  color: var(--blanco);
+  padding: 18px 25px;
+  border-bottom: 3px solid var(--blanco);
+}
+header span { color: var(--azul-claro); }
+
+nav {
+  background: var(--blanco);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 2px solid var(--azul-pan);
+}
+nav button {
+  background: var(--blanco);
+  color: var(--azul-pan);
+  border: none;
+  border-right: 1px solid var(--gris-borde);
+  padding: 14px 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+nav button:hover { background: var(--azul-pan); color: var(--blanco); }
+
+.contenedor { display: flex; flex: 1; }
+
+aside {
+  width: 320px;
+  background: var(--azul-pan);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+aside button {
+  width: 100%;
+  text-align: left;
+  background: var(--blanco);
+  color: var(--azul-pan);
+  border: 2px solid var(--blanco);
+  border-radius: 8px;
+  padding: 13px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+}
+aside button:hover { background: var(--azul-claro); }
+
+main { flex: 1; padding: 25px; }
+
+.panel {
+  background: var(--blanco);
+  border: 2px solid var(--azul-pan);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 51, 141, 0.08);
+}
+.panel h2 {
+  color: var(--azul-pan);
+  border-bottom: 2px solid var(--azul-medio);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.alerta {
+  background: var(--azul-claro);
+  color: var(--azul-oscuro);
+  border-left: 5px solid var(--azul-pan);
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+label { display: block; margin: 12px 0 5px; font-weight: 700; color: var(--azul-oscuro); }
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--gris-borde);
+  background: var(--blanco);
+  color: var(--texto-oscuro);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul-medio); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+.card {
+  background: var(--blanco);
+  border: 2px solid var(--azul-medio);
+  border-top: 6px solid var(--azul-pan);
+  border-radius: 10px;
+  padding: 16px;
+}
+.card h4 { color: var(--azul-pan); margin-bottom: 8px; }
+.card p { color: var(--texto-oscuro); }
+
+footer {
+  background: var(--azul-oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 16px;
+  border-top: 3px solid var(--blanco);
+}
+
+@media (max-width: 900px) {
+  nav { grid-template-columns: 1fr; }
+  .contenedor { flex-direction: column; }
+  aside { width: 100%; }
+}
 </style>
 </head>
 <body>
 
 <div id="pantalla-kukulcan" onclick="this.classList.add('oculto')">
   <div class="tarjeta">
-    <h1>🌞 EMK - ESTAMOS MEJORANDO KANASÍN 🏛️</h1>
+    <h1>EMK - ESTAMOS MEJORANDO KANASÍN</h1>
     <p>Página informativa y de difusión de ideas • Participación Ciudadana en Kanasín, Yucatán</p>
     <button class="btn">Haz clic aquí para entrar</button>
   </div>
@@ -140,62 +297,3 @@ footer{background:#072947;text-align:center;padding:14px}
   <h2>Servicios Públicos Municipales</h2>
   <div class="grid">
     <div class="card"><h4>Basura</h4><p>Recolección de residuos sólidos por colonias.</p></div>
-    <div class="card"><h4>Alumbrado</h4><p>Luminarias y calles seguras.</p></div>
-    <div class="card"><h4>Parques</h4><p>Rescate de áreas verdes y deportivas.</p></div>
-  </div>
-</section>
-
-<section id="sec-galeria" class="panel seccion" style="display:none">
-  <h2>Videos y Fotos de Colonias</h2>
-  <p>Recorridos ciudadanos y estado de calles y servicios.</p>
-</section>
-
-<section id="sec-contacto" class="panel seccion" style="display:none">
-  <h2>Contacto Directo</h2>
-  <p><strong>Eduardo Javier Mora González</strong></p>
-  <p>📞 <a href="tel:9997646962" style="color:#fff">999 764 6962</a></p>
-  <p>✉️ eduardojaviermoragonzalez68@gmail.com</p>
-  <a class="btn" href="https://wa.me/529997646962" target="_blank">WhatsApp Directo</a>
-</section>
-
-<section id="sec-admin" class="panel seccion" style="display:none">
-  <h2>Panel Privado • Solo Administrador</h2>
-  <p>Las gestiones ahora llegan por WhatsApp. Este panel es solo de revisión local.</p>
-  <label>Contraseña de acceso:</label>
-  <input type="password" id="clave-admin" placeholder="Ingresa la contraseña">
-  <button class="btn" onclick="verificarAdmin()">Desbloquear</button>
-  <div id="resultado-admin" style="margin-top:15px"></div>
-</section>
-</main>
-</div>
-
-<footer>EMK - Estamos Mejorando Kanasín • Tel: 999 764 6962 • eduardojaviermoragonzalez68@gmail.com</footer>
-
-<script>
-function mostrar(id){
-  document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
-  document.getElementById('sec-'+id).style.display='block';
-}
-function enviarWhatsApp(event){
-  event.preventDefault();
-  const colonia=document.getElementById('colonia').value;
-  const nombre=document.getElementById('nombre').value;
-  const telefono=document.getElementById('telefono').value;
-  const tipo=document.getElementById('tipo').value;
-  const descripcion=document.getElementById('descripcion').value;
-  const mensaje=encodeURIComponent(
-    `Hola Morita, soy ${nombre}\nColonia: ${colonia}\nTeléfono: ${telefono}\nTipo: ${tipo}\nGestión: ${descripcion}`
-  );
-  window.open(`https://wa.me/529997646962?text=${mensaje}`,'_blank');
-}
-function verificarAdmin(){
-  const clave=document.getElementById('clave-admin').value;
-  if(clave==='TU_CLAVE_NUEVA'){
-    document.getElementById('resultado-admin').innerHTML='<p>✅ Acceso correcto. Revisa tu WhatsApp, ahí llegan las gestiones.</p>';
-  }else{
-    alert('Contraseña incorrecta. Acceso exclusivo para el administrador.');
-  }
-}
-</script>
-</body>
-</html>
